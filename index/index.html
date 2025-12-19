@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إبداع الخيال للمقاولات - ننفذ رؤيتك على أرض الواقع</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" /> 
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" 
+        integrity="sha512-1ycn6IcaQQ40JuSsHNfFgKtABmiEaF/hccY2/jt/Q09Nr/o/NtxGqQMzNWESktB8Q2pSlGjT/c2wF4F9gW+y4w==" 
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Supabase Client Library (CRITICAL: MUST be before your custom scripts) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+  <body>
+    <!-- زر الواتساب العائم - مطابق لإرشادات العلامة التجارية -->
+    <a
+      id="whatsappLink"
+      href="https://wa.me/01118215616"
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="تواصل معنا على واتساب"
+    >
+      <svg
+        class="whatsapp-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        role="img"
+        width="28"
+        height="28"
+      >
+        <path
+          fill="#FFFFFF"
+          d="M20.487 3.516C18.272 1.300 15.339.001 12.222 0 5.490-.031-.021 5.420 0 12.134c.009 2.141.560 4.236 1.611 6.070L0 24l5.965-1.565c1.779.968 3.775 1.477 5.812 1.489h.053c6.746 0 12.257-5.451 12.286-12.163.017-3.254-1.259-6.310-3.629-8.690zM12.826 21.89h-.004c-1.299 0-2.57-.341-3.695-.991l-.264-.158-3.103.813.831-3.026-.172-.277c-.978-1.587-1.494-3.418-1.502-5.291C4.907 6.48 8.95 2.469 14.143 2.492c2.318.010 4.492.915 6.13 2.560 1.637 1.645 2.537 3.829 2.527 6.156-.024 5.190-4.091 9.681-9.974 9.681zm5.503-7.508c-.297-.149-1.758-.867-2.03-.966-.272-.099-.471-.149-.669.149-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.386-1.475-.882-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.298-.496.099-.198.05-.372-.025-.52-.075-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.5-.173-.007-.372-.009-.571-.009-.198 0-.52.074-.793.372-.272.297-1.041 1.016-1.041 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.097 3.196 5.076 4.475.709.306 1.262.489 1.694.625.712.227 1.362.195 1.875.118.572-.086 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.273-.198-.571-.347z"
+        />
+      </svg>
+    </a>
+
+    <!-- Modal لعرض تفاصيل المشروع -->
+    <div class="project-modal" id="projectModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalProjectTitle">فيلا سكنية فاخرة</h3>
+          <button class="close-modal" id="closeModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <img
+            id="modalProjectImage"
+            src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+            alt="مشروع"
+            class="project-image"
+          />
+
+          <div class="project-details">
+            <div class="project-info">
+              <h4>وصف المشروع</h4>
+              <p id="modalProjectDescription">
+                تصميم وتنفيذ فيلا سكنية فاخرة بمساحة 550 متر مربع. تم تنفيذ
+                المشروع بأحدث التقنيات وأجود المواد مع الاهتمام بكل التفاصيل
+                الداخلية والخارجية.
+              </p>
+
+              <h4>تفاصيل إضافية</h4>
+              <p id="modalProjectDetails">
+                المشروع يتكون من 3 طوابق: الدور الأرضي يحتوي على صالة استقبال
+                واسعة، غرفة معيشة، مطعم، مطبخ رئيسي وغرفة خدمة. الدور الأول
+                يحتوي على 4 غرف نوم رئيسية مع حمامات ملحقة. الدور الثاني صالة
+                عائلية وغرفة سينما منزلية.
+              </p>
+            </div>
+
+            <div class="project-specs">
+              <h4>مواصفات المشروع</h4>
+              <div class="spec-item">
+                <span class="spec-label">المساحة:</span>
+                <span class="spec-value" id="modalProjectArea">550 م²</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">المدة:</span>
+                <span class="spec-value" id="modalProjectDuration">12 شهر</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">الموقع:</span>
+                <span class="spec-value" id="modalProjectLocation"
+                  >الرياض، حي النخيل</span
+                >
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">نوع البناء:</span>
+                <span class="spec-value" id="modalProjectType"
+                  >بناء وتشطيب كامل</span
+                >
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">سنة التنفيذ:</span>
+                <span class="spec-value" id="modalProjectYear">2023</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-nav">
+            <button class="nav-btn prev" id="prevProject">
+              <i class="fas fa-arrow-right"></i> المشروع السابق
+            </button>
+            <button class="nav-btn next" id="nextProject">
+              المشروع التالي <i class="fas fa-arrow-left"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header & Navbar -->
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <a href="#" class="logo">
+            <img
+              src="../Logo c.jpg"
+              alt="شعار شركة إبداع الخيال للمقاولات"
+              class="brand-logo"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <span class="brand-text" id="brandText"
+              >إبداع <span>الخيال</span></span
+            >
+          </a>
+
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#services">خدماتنا</a></li>
+            <li><a href="#portfolio">أعمالنا</a></li>
+            <li><a href="#partners">شركاؤنا</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+            <li>
+              <button
+                class="theme-toggle"
+                id="themeToggle"
+                aria-label="تبديل الوضع الليلي"
+              >
+                <svg
+                  class="icon-moon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M21.75 14.5A9.75 9.75 0 1 1 9.5 2.25c.35 0 .7.02 1.04.05a.75.75 0 0 1 .35 1.37a7.25 7.25 0 0 0 10.44 9.77a.75.75 0 0 1 1.42.34c-.03.34-.05.69-.05 1.04z"
+                  />
+                </svg>
+                <svg
+                  class="icon-sun"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M12 4a1 1 0 0 1 1-1h0a1 1 0 1 1-2 0h0a1 1 0 0 1 1 1zm0 17a1 1 0 0 1 1-1h0a1 1 0 1 1-2 0h0a1 1 0 0 1 1 1zM4 12a1 1 0 0 1 1-1h0a1 1 0 1 1 0 2h0a1 1 0 0 1-1-1zm17 0a1 1 0 0 1-1-1h0a1 1 0 1 1 0 2h0a1 1 0 0 1 1-1zM6.34 6.34a1 1 0 0 1 1.41-1.41h0a1 1 0 1 1-1.41 1.41zm11.31 11.31a1 1 0 0 1 1.41-1.41h0a1 1 0 1 1-1.41 1.41zm0-12.72a1 1 0 0 1 1.41 1.41h0a1 1 0 1 1-1.41-1.41zM6.34 17.66a1 1 0 0 1 1.41 1.41h0a1 1 0 1 1-1.41-1.41zM12 8a4 4 0 1 1 0 8a4 4 0 0 1 0-8z"
+                  />
+                </svg>
+              </button>
+            </li>
+            <li><a href="#form" class="btn btn-price">اطلب عرض سعر</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <h1>إبداع الخيال للمقاولات</h1>
+          <p id="siteSlogan">
+            ننفذ رؤيتك على أرض الواقع. خبرة أكثر من 15 عاماً في مجال المقاولات
+            والتشييد، نقدم حلولاً إنشائية متكاملة تجمع بين الإبداع والدقة
+            الهندسية.
+          </p>
+          <div class="hero-buttons">
+            <a href="#form" class="btn">اطلب خدمتك الآن</a>
+            <a href="#portfolio" class="btn btn-primary">أعمالنا السابقة</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2 class="section-title">من نحن</h2>
+        <div class="about-content">
+          <div class="about-text">
+            <h3>شركة وطنية رائدة في مجال المقاولات</h3>
+            <p>
+              تأسست شركة "إبداع الخيال للمقاولات" عام 2008، وتخصصت في تقديم
+              خدمات المقاولات العامة للمشاريع السكنية والتجارية والصناعية. نحن
+              نلتزم بأعلى معايير الجودة والسلامة في جميع مشاريعنا.
+            </p>
+            <p>
+              لدينا فريق من المهندسين والفنيين ذوي الخبرة والكفاءة العالية، قادر
+              على تنفيذ المشاريع بدقة متناهية وفي الوقت المحدد، مع الحفاظ على
+              الجودة التي تميزنا في السوق.
+            </p>
+          </div>
+          <div class="values-grid">
+            <div class="value-item">
+              <div class="value-icon">
+                <i class="fas fa-medal"></i>
+              </div>
+              <h4>الجودة</h4>
+              <p>نلتزم بأعلى معايير الجودة في جميع مراحل العمل</p>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <h4>الالتزام بالوقت</h4>
+              <p>نسلم المشاريع في الموعد المتفق عليه دائماً</p>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">
+                <i class="fas fa-handshake"></i>
+              </div>
+              <h4>الثقة</h4>
+              <p>علاقتنا مع عملائنا تقوم على الصدق والشفافية</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+      <div class="container">
+        <h2 class="section-title">خدماتنا</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <img
+              src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="الأعمال الإنشائية"
+              class="service-img"
+            />
+            <div class="service-content">
+              <h3>الأعمال الإنشائية</h3>
+              <p>
+                تنفيذ الهياكل الخرسانية والإنشاءات الأساسية وفق أحدث المعايير
+                الهندسية والمواصفات الفنية.
+              </p>
+              <button
+                class="btn btn-primary request-service-btn"
+                data-service="الأعمال الإنشائية"
+              >
+                طلب الخدمة
+              </button>
+            </div>
+          </div>
+          <div class="service-card">
+            <img
+              src="https://images.unsplash.com/photo-1616587226154-91eab0a51dc7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="أعمال التشطيب"
+              class="service-img"
+            />
+            <div class="service-content">
+              <h3>أعمال التشطيب</h3>
+              <p>
+                تشطيب داخلي وخارجي بأجود المواد وأحدث التصاميم مع الاهتمام بأدق
+                التفاصيل.
+              </p>
+              <button
+                class="btn btn-primary request-service-btn"
+                data-service="أعمال التشطيب"
+              >
+                طلب الخدمة
+              </button>
+            </div>
+          </div>
+          <div class="service-card">
+            <img
+              src="https://images.unsplash.com/photo-1600585154340-963ed7476d07?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="أعمال الترميم"
+              class="service-img"
+            />
+            <div class="service-content">
+              <h3>أعمال الترميم</h3>
+              <p>
+                ترميم وتجديد المباني القديمة مع الحفاظ على هويتها المعمارية
+                وتقوية هياكلها.
+              </p>
+              <button
+                class="btn btn-primary request-service-btn"
+                data-service="أعمال الترميم"
+              >
+                طلب الخدمة
+              </button>
+            </div>
+          </div>
+          <div class="service-card">
+            <img
+              src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="الأعمال المعدنية"
+              class="service-img"
+            />
+            <div class="service-content">
+              <h3>الأعمال المعدنية</h3>
+              <p>
+                تصميم وتنفيذ الهياكل المعدنية للمصانع والمستودعات والمنشآت
+                الصناعية.
+              </p>
+              <button
+                class="btn btn-primary request-service-btn"
+                data-service="الأعمال المعدنية"
+              >
+                طلب الخدمة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+      <div class="container">
+        <h2 class="section-title">أعمالنا</h2>
+        <div class="portfolio-grid">
+          <!-- المشروع 1 -->
+          <div class="portfolio-item" data-project-id="1">
+            <img
+              src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="فيلا سكنية فاخرة"
+              class="portfolio-img"
+            />
+            <div class="portfolio-overlay">
+              <h3>فيلا سكنية فاخرة</h3>
+              <p>تشطيب كامل بمساحة 550 م²</p>
+            </div>
+          </div>
+
+          <!-- المشروع 2 -->
+          <div class="portfolio-item" data-project-id="2">
+            <img
+              src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80"
+              alt="مبنى تجاري"
+              class="portfolio-img"
+            />
+            <div class="portfolio-overlay">
+              <h3>مبنى تجاري متعدد الطوابق</h3>
+              <p>إنشاء وتشطيب بمساحة 1200 م²</p>
+            </div>
+          </div>
+
+          <!-- المشروع 3 -->
+          <div class="portfolio-item" data-project-id="3">
+            <img
+              src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="مصنع صناعي"
+              class="portfolio-img"
+            />
+            <div class="portfolio-overlay">
+              <h3>مصنع صناعي متكامل</h3>
+              <p>هياكل معدنية بمساحة 2500 م²</p>
+            </div>
+          </div>
+
+          <!-- المشروع 4 -->
+          <div class="portfolio-item" data-project-id="4">
+            <img
+              src="https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="مجمع سكني"
+              class="portfolio-img"
+            />
+            <div class="portfolio-overlay">
+              <h3>مجمع سكني راقي</h3>
+              <p>6 فلل بمساحة إجمالية 3200 م²</p>
+            </div>
+          </div>
+
+          <!-- المشروع 5 -->
+          <div class="portfolio-item" data-project-id="5">
+            <img
+              src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="مركز تسوق"
+              class="portfolio-img"
+            />
+            <div class="portfolio-overlay">
+              <h3>مركز تسوق تجاري</h3>
+              <p>بناء وتشطيب مركز تسوق حديث</p>
+            </div>
+          </div>
+
+          <!-- المشروع 6 -->
+          <div class="portfolio-item" data-project-id="6">
+            <img
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="مكتب إداري"
+              class="portfolio-img"
+            />
+            <div class="portfolio-overlay">
+              <h3>مبنى إداري فاخر</h3>
+              <p>تصميم وتنفيذ مكاتب إدارية</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شركائنا Section -->
+    <section id="partners" class="partners">
+      <div class="container">
+        <h2 class="section-title">شركاؤنا</h2>
+        <div class="partners-grid">
+          <div class="partner-item">
+            <img
+              src="https://via.placeholder.com/120x60/063a66/ffffff?text=Client+1"
+              alt="العميل 1"
+              class="partner-logo"
+            />
+          </div>
+          <div class="partner-item">
+            <img
+              src="https://via.placeholder.com/120x60/3f9d99/ffffff?text=Client+2"
+              alt="العميل 2"
+              class="partner-logo"
+            />
+          </div>
+          <div class="partner-item">
+            <img
+              src="https://via.placeholder.com/120x60/107658/ffffff?text=Client+3"
+              alt="العميل 3"
+              class="partner-logo"
+            />
+          </div>
+          <div class="partner-item">
+            <img
+              src="https://via.placeholder.com/120x60/FF6B35/ffffff?text=Client+4"
+              alt="العميل 4"
+              class="partner-logo"
+            />
+          </div>
+          <div class="partner-item">
+            <img
+              src="https://via.placeholder.com/120x60/063a66/ffffff?text=Client+5"
+              alt="العميل 5"
+              class="partner-logo"
+            />
+          </div>
+          <div class="partner-item">
+            <img
+              src="https://via.placeholder.com/120x60/3f9d99/ffffff?text=Client+6"
+              alt="العميل 6"
+              class="partner-logo"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WhatsApp Form Section -->
+    <section id="form" class="form-section">
+      <div class="container">
+        <h2 class="section-title">اطلب خدمتك</h2>
+        <div class="form-container">
+          <p
+            style="
+              text-align: center;
+              margin-bottom: 30px;
+              color: var(--gray-color);
+            "
+          >
+            املأ النموذج وسيتم التواصل معك في أقرب وقت
+          </p>
+          <form id="serviceRequestForm">
+            <div class="form-group">
+              <label for="name">الاسم الكامل *</label>
+              <input type="text" id="name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">رقم الجوال *</label>
+              <input
+                type="tel"
+                id="phone"
+                class="form-control"
+                placeholder="05xxxxxxxx"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="service">نوع الخدمة المطلوبة *</label>
+              <select id="service" class="form-control" required>
+                <option value="الأعمال الإنشائية">الأعمال الإنشائية</option>
+                <option value="أعمال التشطيب">أعمال التشطيب</option>
+                <option value="أعمال الترميم">أعمال الترميم</option>
+                <option value="الأعمال المعدنية">الأعمال المعدنية</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="description">وصف مختصر</label>
+              <textarea
+                id="description"
+                class="form-control"
+                rows="4"
+              ></textarea>
+            </div>
+            <button type="submit" class="btn form-btn" id="submitBtn">
+              إرسال الطلب
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-about">
+            <div class="footer-logo" id="footerLogo">
+              إبداع <span>الخيال</span>
+            </div>
+            <p>
+              شركة إبداع الخيال للمقاولات، ننفذ رؤيتك على أرض الواقع. خبرة تمتد
+              لأكثر من 15 عاماً في مجال التشييد والبناء.
+            </p>
+            <div class="social-links">
+              <a
+                id="socialFacebook"
+                class="facebook"
+                href="#"
+                aria-label="فيسبوك"
+                title="تابعنا على فيسبوك"
+              >
+                <img
+                  class="social-icon"
+                  src="assets/social/facebook.svg"
+                  alt="فيسبوك"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                id="socialTwitter"
+                class="twitter"
+                href="#"
+                aria-label="تويتر"
+                title="تابعنا على تويتر"
+              >
+                <img
+                  class="social-icon"
+                  src="assets/social/twitter.svg"
+                  alt="تويتر"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                id="socialInstagram"
+                class="instagram"
+                href="#"
+                aria-label="إنستغرام"
+                title="تابعنا على إنستغرام"
+              >
+                <img
+                  class="social-icon"
+                  src="assets/social/instagram.svg"
+                  alt="إنستغرام"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                id="socialLinkedin"
+                class="linkedin"
+                href="#"
+                aria-label="لينكدإن"
+                title="تابعنا على لينكدإن"
+              >
+                <img
+                  class="social-icon"
+                  src="assets/social/linkedin.svg"
+                  alt="لينكدإن"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </div>
+          </div>
+          <div class="footer-links">
+            <h3>روابط سريعة</h3>
+            <ul>
+              <li><a href="#home">الرئيسية</a></li>
+              <li><a href="#about">من نحن</a></li>
+              <li><a href="#services">خدماتنا</a></li>
+              <li><a href="#portfolio">أعمالنا</a></li>
+              <li><a href="#partners">شركاؤنا</a></li>
+              <li><a href="#form">اطلب خدمتك</a></li>
+            </ul>
+          </div>
+          <div class="footer-contact">
+            <h3>تواصل معنا</h3>
+            <div class="contact-info">
+              <div class="contact-item">
+                <i class="fas fa-phone contact-icon"></i>
+                <span id="contactPhone">01118215616</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-envelope contact-icon"></i>
+                <span id="contactEmail">info@ibdaa-alkhayal.com</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-map-marker-alt contact-icon"></i>
+                <span id="contactAddress"
+                  >الرياض، المملكة العربية السعودية</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p id="copyrightText">
+            جميع الحقوق محفوظة &copy; 2025 شركة إبداع الخيال للمقاولات
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/script.js"></script>
+    <!-- في نهاية ملف index.html قبل </body> -->
+    <script>
+      // الاستماع لحدث النقر على زر إرسال الطلب مع تسلسل المعرف والتخزين الدائم
+      (function () {
+        // تحديد زر الإرسال باستخدام querySelector
+        const submitBtn = document.querySelector(".form-btn");
+        const formEl = document.getElementById("serviceRequestForm");
+
+        // التحقق من وجود العناصر قبل الربط
+        if (!submitBtn || !formEl) return;
+
+        // معالج النقر على زر الإرسال
+        submitBtn.addEventListener("click", async function (e) {
+          e.preventDefault();
+
+          // تعطيل الزر وإظهار حالة التحميل
+          const originalText = submitBtn.textContent;
+          submitBtn.textContent = "جارٍ الإرسال...";
+          submitBtn.disabled = true;
+
+          // جمع بيانات النموذج
+          const name = document.getElementById("name").value.trim();
+          const phone = document.getElementById("phone").value.trim();
+          const service = document.getElementById("service").value;
+          const description = (
+            document.getElementById("description").value || ""
+          ).trim();
+
+          // التحقق من صحة البيانات
+          if (!name || !phone || !service) {
+            showCustomAlert("تنبيه", "يرجى ملء جميع الحقول المطلوبة.");
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+            return;
+          }
+          if (!/^05\d{8}$/.test(phone)) {
+            showCustomAlert(
+              "خطأ",
+              "رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام."
+            );
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+            return;
+          }
+
+          // حساب المعرف التالي المتسلسل بناءً على آخر معرف موجود
+          const id = await getNextSequentialOrderId();
+          const createdAt = new Date().toISOString();
+
+          // بناء كائن الطلب
+          const newOrder = {
+            id: id,
+            name: name,
+            phone: phone,
+            service: service,
+            description: description || "لا يوجد وصف",
+            date: createdAt,
+            status: "new",
+          };
+
+          try {
+            // قراءة بيانات لوحة التحكم الحالية من التخزين المحلي
+            const raw = localStorage.getItem("ibdaaDashboardData");
+            const data = raw
+              ? JSON.parse(raw)
+              : {
+                  orders: [],
+                  services: [],
+                  projects: [],
+                  partners: [],
+                  settings: {},
+                };
+
+            // إضافة الطلب الجديد إلى قائمة الطلبات
+            data.orders = Array.isArray(data.orders) ? data.orders : [];
+            data.orders.push(newOrder);
+
+            // حفظ البيانات المحدثة
+            localStorage.setItem("ibdaaDashboardData", JSON.stringify(data));
+
+            // حفظ نسخة تحت مفتاح فريد أيضًا
+            localStorage.setItem(
+              `service_request:${id}`,
+              JSON.stringify(newOrder)
+            );
+
+            // حفظ دائم في IndexedDB
+            await saveOrderToDB(newOrder);
+
+            // نسخ احتياطي كامل للبيانات
+            localStorage.setItem(
+              "ibdaaDashboardBackup",
+              JSON.stringify({
+                timestamp: Date.now(),
+                ordersCount: data.orders.length,
+                data,
+              })
+            );
+
+            // تنزيل المؤشر لتحديث الصفحات الأخرى عبر حدث التخزين
+            localStorage.setItem("ibdaaLastUpdate", String(Date.now()));
+
+            // رسائل التنبيه عند النجاح
+            showCustomAlert("نجاح", "تم إرسال الطلب وإضافته إلى لوحة التحكم.");
+
+            // إعادة تعيين النموذج
+            formEl.reset();
+          } catch (err) {
+            console.error(err);
+            showCustomAlert("خطأ", "تعذر حفظ الطلب محليًا. حاول مرة أخرى.");
+          } finally {
+            // إعادة الزر لوضعه الطبيعي
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+          }
+        });
+      })();
+
+      // حساب المعرف التالي بالتسلسل بدون تكرار عبر قراءة التخزين وIndexedDB
+      async function getNextSequentialOrderId() {
+        let maxId = 0;
+        try {
+          const raw = localStorage.getItem("ibdaaDashboardData");
+          const data = raw ? JSON.parse(raw) : null;
+          const localOrders =
+            data && Array.isArray(data.orders) ? data.orders : [];
+          localOrders.forEach((o) => {
+            if (typeof o.id === "number") maxId = Math.max(maxId, o.id);
+          });
+        } catch {}
+        try {
+          const dbOrders = await getAllOrdersFromDB();
+          dbOrders.forEach((o) => {
+            if (typeof o.id === "number") maxId = Math.max(maxId, o.id);
+          });
+        } catch {}
+        let candidate = maxId + 1;
+        // ضمان عدم تكرار الرقم
+        while (true) {
+          const existsLocal = (() => {
+            try {
+              const raw = localStorage.getItem("ibdaaDashboardData");
+              const data = raw ? JSON.parse(raw) : null;
+              const localOrders =
+                data && Array.isArray(data.orders) ? data.orders : [];
+              return localOrders.some((o) => o.id === candidate);
+            } catch {
+              return false;
+            }
+          })();
+          let existsDB = false;
+          try {
+            const dbOrders = await getAllOrdersFromDB();
+            existsDB = dbOrders.some((o) => o.id === candidate);
+          } catch {
+            existsDB = false;
+          }
+          if (!existsLocal && !existsDB) break;
+          candidate++;
+        }
+        return candidate || 1;
+      }
+
+      // واجهة IndexedDB لحفظ واسترجاع الطلبات
+      function openOrdersDB() {
+        return new Promise((resolve, reject) => {
+          const request = window.indexedDB.open("ibdaa-db", 1);
+          request.onupgradeneeded = function (event) {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains("orders")) {
+              db.createObjectStore("orders", { keyPath: "id" });
+            }
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+      }
+
+      async function getAllOrdersFromDB() {
+        const db = await openOrdersDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction("orders", "readonly");
+          const store = tx.objectStore("orders");
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveOrderToDB(order) {
+        const db = await openOrdersDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction("orders", "readwrite");
+          const store = tx.objectStore("orders");
+          const req = store.put(order);
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      // دالة لعرض تنبيه مخصص
+      function showCustomAlert(title, message) {
+        const alertBox = document.createElement("div");
+        alertBox.style.cssText = `
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #063a66, #3f9d99);
+        color: white;
+        padding: 20px 30px;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        z-index: 9999;
+        text-align: center;
+        animation: slideDown 0.5s ease;
+        max-width: 500px;
+        width: 90%;
+    `;
+        alertBox.innerHTML = `
+        <h3 style="margin: 0 0 10px 0; font-size: 1.4rem;">${title}</h3>
+        <p style="margin: 0; font-size: 1rem; opacity: 0.9;">${message}</p>
+        <button onclick="this.parentElement.remove()" style="margin-top: 15px; padding: 8px 20px; background: white; color: #063a66; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+            موافق
+        </button>
+    `;
+        document.body.appendChild(alertBox);
+
+        const style = document.createElement("style");
+        style.textContent = `
+        @keyframes slideDown {
+            from { transform: translate(-50%, -100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+    `;
+        document.head.appendChild(style);
+
+        setTimeout(() => {
+          if (alertBox.parentElement) alertBox.remove();
+        }, 5000);
+      }
+    </script>
+    <script>
+      (function () {
+        function sanitizeNumber(input) {
+          var digits = String(input || "").replace(/[^\d+]/g, "");
+          digits = digits.replace(/^\+/, "");
+          if (digits.startsWith("00")) digits = digits.slice(2);
+          if (/^05\d{8}$/.test(digits)) digits = "966" + digits.slice(1);
+          return digits;
+        }
+        function resolveWhatsAppNumber() {
+          try {
+            var raw = localStorage.getItem("ibdaaDashboardData");
+            var data = raw ? JSON.parse(raw) : null;
+            var n =
+              data && data.settings && data.settings.whatsappNumber
+                ? data.settings.whatsappNumber
+                : "";
+            if (!n) {
+              var footerPhone = document.querySelector(
+                ".footer-contact .contact-item .contact-icon + span"
+              );
+              n = footerPhone ? footerPhone.textContent : "";
+            }
+            var s = sanitizeNumber(n);
+            return s && s.length >= 8 ? s : "01118215616";
+          } catch (e) {
+            return "01118215616";
+          }
+        }
+        function buildLink(num) {
+          return "https://wa.me/" + num;
+        }
+        function initWhatsAppFloat() {
+          var btn = document.querySelector(".whatsapp-float");
+          if (!btn) return;
+          var num = resolveWhatsAppNumber();
+          btn.setAttribute("href", buildLink(num));
+          var lastHidden = false;
+          function updateVisibility() {
+            var shouldShow = window.scrollY >= 150;
+            if (!shouldShow && !lastHidden) {
+              btn.classList.add("hidden");
+              lastHidden = true;
+            } else if (shouldShow && lastHidden) {
+              btn.classList.remove("hidden");
+              lastHidden = false;
+            }
+          }
+          updateVisibility();
+          window.addEventListener("scroll", updateVisibility, {
+            passive: true,
+          });
+        }
+        window.addEventListener("DOMContentLoaded", initWhatsAppFloat);
+      })();
+    </script>
+    <script>
+      (function () {
+        function toPng(svgUrl, targetId, size) {
+          try {
+            var a = document.getElementById(targetId);
+            if (!a) return;
+            fetch(svgUrl, { cache: "no-store" })
+              .then(function (r) {
+                if (!r.ok) throw new Error("fetch");
+                return r.text();
+              })
+              .then(function (svgText) {
+                var blob = new Blob([svgText], {
+                  type: "image/svg+xml;charset=utf-8",
+                });
+                var url = URL.createObjectURL(blob);
+                var img = new Image();
+                img.onload = function () {
+                  var canvas = document.createElement("canvas");
+                  canvas.width = size;
+                  canvas.height = size;
+                  var ctx = canvas.getContext("2d");
+                  ctx.clearRect(0, 0, size, size);
+                  ctx.drawImage(img, 0, 0, size, size);
+                  a.href = canvas.toDataURL("image/png");
+                  URL.revokeObjectURL(url);
+                };
+                img.src = url;
+              })
+              .catch(function () {});
+          } catch (e) {}
+        }
+        function initDownloads() {
+          toPng("assets/social/facebook.svg", "dlFacebookPng", 256);
+          toPng("assets/social/twitter.svg", "dlTwitterPng", 256);
+          toPng("assets/social/instagram.svg", "dlInstagramPng", 256);
+          toPng("assets/social/linkedin.svg", "dlLinkedinPng", 256);
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initDownloads);
+        } else {
+          initDownloads();
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        function readData() {
+          try {
+            const raw = localStorage.getItem("ibdaaDashboardData");
+            return raw
+              ? JSON.parse(raw)
+              : { services: [], projects: [], partners: [] };
+          } catch (e) {
+            return { services: [], projects: [], partners: [] };
+          }
+        }
+        function bindServiceButtons() {
+          const buttons = document.querySelectorAll(".request-service-btn");
+          const select = document.getElementById("service");
+          const nameInput = document.getElementById("name");
+          buttons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const val = btn.getAttribute("data-service") || "";
+              if (select) select.value = val;
+              const formSection = document.querySelector("#form");
+              if (formSection)
+                formSection.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+              setTimeout(() => {
+                if (nameInput) nameInput.focus();
+              }, 500);
+            });
+          });
+        }
+        function renderServices() {
+          const grid = document.querySelector(".services-grid");
+          if (!grid) return;
+          const data = readData();
+          const list = Array.isArray(data.services) ? data.services : [];
+          if (list.length === 0) return;
+          let baseIds = [];
+          try {
+            const rawIds = localStorage.getItem("ibdaaBaseServiceIds");
+            baseIds = rawIds ? JSON.parse(rawIds) : [];
+          } catch {}
+          const baseSet = new Set(
+            Array.isArray(baseIds) && baseIds.length ? baseIds : [1, 2, 3, 4]
+          );
+          const base = list.filter((s) => baseSet.has(s.id));
+          const added = list.filter((s) => !baseSet.has(s.id));
+          const baseSorted = window.sortById(base, {
+            direction: "asc",
+            idSelector: (s) => s.id,
+          });
+          const addedSorted = window.sortById(added, {
+            direction: "asc",
+            idSelector: (s) => s.id,
+          });
+          grid.innerHTML = "";
+          [...baseSorted, ...addedSorted].forEach((service) => {
+            const card = document.createElement("div");
+            card.className = "service-card";
+            card.innerHTML = `
+                <img src="${service.image || ""}" alt="${
+              service.name || ""
+            }" class="service-img">
+                <div class="service-content">
+                    <h3>${service.name || ""}</h3>
+                    <p>${service.description || ""}</p>
+                    <button class="btn btn-primary request-service-btn" data-service="${
+                      service.name || ""
+                    }">طلب الخدمة</button>
+                </div>
+            `;
+            grid.appendChild(card);
+          });
+          bindServiceButtons();
+          const select = document.getElementById("service");
+          if (select) {
+            const existing = new Set(
+              Array.from(select.querySelectorAll("option")).map((o) => o.value)
+            );
+            addedSorted.forEach((s) => {
+              const name = (s.name || "").trim();
+              if (name && !existing.has(name)) {
+                const opt = document.createElement("option");
+                opt.value = name;
+                opt.textContent = name;
+                select.appendChild(opt);
+              }
+            });
+          }
+        }
+        function renderProjects() {
+          const grid = document.querySelector(".portfolio-grid");
+          if (!grid) return;
+          const data = readData();
+          const list = Array.isArray(data.projects) ? data.projects : [];
+          if (list.length === 0) return;
+          window.projects = list.map((p) => ({
+            id: p.id,
+            title: p.title,
+            image: p.image,
+            description: p.description,
+            details: p.details,
+            area: p.area,
+            duration: p.duration,
+            location: p.location,
+            type: p.type,
+            year: p.year,
+          }));
+          grid.innerHTML = "";
+          list.forEach((p) => {
+            const item = document.createElement("div");
+            item.className = "portfolio-item";
+            item.setAttribute("data-project-id", String(p.id));
+            item.innerHTML = `
+                <img src="${p.image || ""}" alt="${
+              p.title || ""
+            }" class="portfolio-img">
+                <div class="portfolio-overlay">
+                    <h3>${p.title || ""}</h3>
+                    <p>${p.area || ""}</p>
+                </div>
+            `;
+            grid.appendChild(item);
+          });
+          const items = grid.querySelectorAll(".portfolio-item");
+          items.forEach((item) => {
+            item.addEventListener("click", () => {
+              const projectId = parseInt(
+                item.getAttribute("data-project-id") || "0"
+              );
+              const idx = Array.isArray(window.projects)
+                ? window.projects.findIndex((pr) => pr.id === projectId)
+                : -1;
+              if (idx >= 0) {
+                window.currentProjectIndex = idx;
+                if (typeof window.openProjectModal === "function") {
+                  window.openProjectModal(idx);
+                }
+              }
+            });
+          });
+        }
+        function renderPartners() {
+          const grid = document.querySelector(".partners-grid");
+          if (!grid) return;
+          const data = readData();
+          const list = Array.isArray(data.partners) ? data.partners : [];
+          if (list.length === 0) return;
+          grid.innerHTML = "";
+          list.forEach((p) => {
+            const item = document.createElement("div");
+            item.className = "partner-item";
+            item.innerHTML = `
+                <img src="${p.logo || ""}" alt="${
+              p.name || ""
+            }" class="partner-logo">
+            `;
+            grid.appendChild(item);
+          });
+        }
+        function renderAll() {
+          renderServices();
+          renderProjects();
+          renderPartners();
+        }
+        window.addEventListener("load", renderAll);
+        window.addEventListener("storage", function (e) {
+          if (
+            !e ||
+            e.key === "ibdaaDashboardData" ||
+            e.key === "ibdaaLastUpdate"
+          ) {
+            renderAll();
+          }
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        function getSettings() {
+          try {
+            var raw = localStorage.getItem("ibdaaDashboardData");
+            var data = raw ? JSON.parse(raw) : null;
+            return data && data.settings ? data.settings : {};
+          } catch (e) {
+            return {};
+          }
+        }
+        function setLink(id, url) {
+          var a = document.getElementById(id);
+          if (!a) return;
+          var u = typeof url === "string" ? url.trim() : "";
+          if (u) {
+            a.href = u;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          }
+        }
+        function bindSocialLinks() {
+          var s = getSettings();
+          setLink("socialFacebook", s.facebookUrl);
+          setLink("socialTwitter", s.twitterUrl);
+          setLink("socialInstagram", s.instagramUrl);
+          setLink("socialLinkedin", s.linkedinUrl);
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", bindSocialLinks);
+        } else {
+          bindSocialLinks();
+        }
+        window.addEventListener("storage", function (e) {
+          if (
+            !e ||
+            e.key === "ibdaaDashboardData" ||
+            e.key === "ibdaaLastUpdate"
+          ) {
+            bindSocialLinks();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
